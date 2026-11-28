@@ -1,0 +1,48 @@
+<div class="page">
+  <input
+    class="search"
+    type="text"
+    placeholder="Taper le titre de la conférence"
+    [(ngModel)]="searchText"
+  />
+
+  @if (filteredConferences.length === 0) {
+    <p class="empty">Aucune conférence trouvée.</p>
+  } @else {
+    <div class="cards">
+      @for (c of filteredConferences; track c.id) {
+        <div
+          class="card"
+          [class.selected]="c.id === selectedConference?.id"
+          (click)="selectConference(c)"
+        >
+          <h3>{{ c.title | uppercase }}</h3>
+
+          <p><strong>Date :</strong> {{ c.date | date:'dd/MM/yyyy' }}</p>
+          <p><strong>Lieu :</strong> {{ c.place }}</p>
+          <p><strong>Places restantes :</strong> {{ c.maxParticipants - c.nbParticipants }}</p>
+
+          <button
+            class="btn"
+            [ngClass]="
+              c.nbParticipants >= c.maxParticipants
+                ? 'rouge'
+                : c.maxParticipants - c.nbParticipants < 10
+                  ? 'orange'
+                  : 'vert'
+            "
+            [disabled]="c.nbParticipants >= c.maxParticipants"
+            (click)="register(c); $event.stopPropagation()"
+          >
+            S'inscrire
+          </button>
+        </div>
+      }
+    </div>
+  }
+
+  <app-conference-details
+    [conference]="selectedConference"
+    (registered)="register($event)"
+  />
+</div>

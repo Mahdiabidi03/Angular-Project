@@ -1,0 +1,26 @@
+<div class="details">
+  <div class="icon">🎤</div>
+
+  <div class="content">
+    <h2>Détail de la conférence</h2>
+    <p class="badge">Conférence sélectionnée depuis la liste.</p>
+
+    @if (conference(); as c) {
+      <p><strong>Titre :</strong> {{ c.title }}</p>
+      <p><strong>Description :</strong> {{ c.description }}</p>
+      <p><strong>Lieu :</strong> {{ c.place }}</p>
+      <p><strong>Date :</strong> {{ c.date | date: 'yyyy-MM-dd' }}</p>
+      <p><strong>Places disponibles :</strong> {{ c.maxParticipants - c.nbParticipants }}</p>
+
+      <button
+        class="btn-register"
+        [disabled]="c.nbParticipants >= c.maxParticipants"
+        (click)="registered.emit(c)"
+      >
+        S'inscrire
+      </button>
+    } @else {
+      <p>Aucune conférence sélectionnée.</p>
+    }
+  </div>
+</div>
