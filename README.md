@@ -16,4 +16,3 @@ npm install
 ng serve
 ```
 Then open http://localhost:4200/
-'@ | Set-Content README.md -Encoding utf8
