@@ -3,17 +3,18 @@
     class="search"
     type="text"
     placeholder="Taper le titre de la conférence"
-    [(ngModel)]="searchText"
+    [ngModel]="searchText()"
+    (ngModelChange)="searchText.set($event)"
   />
 
-  @if (filteredConferences.length === 0) {
+  @if (filteredConferences().length === 0) {
     <p class="empty">Aucune conférence trouvée.</p>
   } @else {
     <div class="cards">
-      @for (c of filteredConferences; track c.id) {
+      @for (c of filteredConferences(); track c.id) {
         <div
           class="card"
-          [class.selected]="c.id === selectedConference?.id"
+          [class.selected]="c.id === selectedConference()?.id"
           (click)="selectConference(c)"
         >
           <h3>{{ c.title | uppercase }}</h3>
@@ -31,7 +32,7 @@
                   ? 'orange'
                   : 'vert'
             "
-            [disabled]="c.nbParticipants >= c.maxParticipants"
+            [disabled]="c.nbParticipants >= c.maxParticipants || booking.isBooked(c.id)"
             (click)="register(c); $event.stopPropagation()"
           >
             S'inscrire
@@ -42,7 +43,8 @@
   }
 
   <app-conference-details
-    [conference]="selectedConference"
+    [conference]="selectedConference()"
+    [booked]="selectedIsBooked()"
     (registered)="register($event)"
   />
 </div>

@@ -14,7 +14,7 @@
 
       <button
         class="btn-register"
-        [disabled]="c.nbParticipants >= c.maxParticipants"
+        [disabled]="booked() || c.nbParticipants >= c.maxParticipants"
         (click)="registered.emit(c)"
       >
         S'inscrire

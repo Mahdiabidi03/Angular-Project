@@ -11,4 +11,5 @@ import { Conference } from '../Models/conference.models';
 export class ConferenceDetails {
   conference = input<Conference | null>(null);
   registered = output<Conference>();
+  booked = input(false);
 }
