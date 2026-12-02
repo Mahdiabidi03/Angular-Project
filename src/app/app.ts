@@ -7,6 +7,8 @@ import { Friends } from './friends/friends';
 import { Notifications } from './notifications/notifications';
 import { Footer } from './footer/footer';
 import { Home } from './home/home';
+import { RouterOutlet, RouterLink, RouterLinkActive } from '@angular/router';
+
 
 @Component({
   selector: 'app-root',
@@ -17,7 +19,10 @@ import { Home } from './home/home';
     Friends,
     Notifications,
     Footer,
-    Home
+    Home,
+    RouterOutlet,
+    RouterLink,
+    RouterLinkActive
   ],
   templateUrl: './app.html',
   styleUrl: './app.css'

@@ -46,4 +46,8 @@ export class ConferenceService {
       list.map(c => (c.id === id ? { ...c, nbParticipants: c.nbParticipants + 1 } : c))
     );
   }
+  addConference(data: Omit<Conference, 'id' | 'nbParticipants'>) {
+  const nextId = Math.max(0, ...this._conferences().map(c => c.id)) + 1;
+  this._conferences.update(list => [...list, { ...data, id: nextId, nbParticipants: 0 }]);
+}
 }

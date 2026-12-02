@@ -1,30 +1,27 @@
 import { Component, computed, inject, input } from '@angular/core';
 import { DatePipe } from '@angular/common';
-import { Conference } from '../Models/conference.models';
+import { RouterLink } from '@angular/router';
+import { ConferenceService } from '../services/conference-service';
 import { BookingService } from '../services/booking-service';
 
 @Component({
   selector: 'app-conference-details',
-  imports: [DatePipe],
+  imports: [DatePipe, RouterLink],
   templateUrl: './conference-details.html',
   styleUrl: './conference-details.css',
 })
 export class ConferenceDetails {
+  private readonly conferenceService = inject(ConferenceService);
   private readonly booking = inject(BookingService);
 
-  conference = input<Conference | null>(null);
+  readonly id = input.required<string>(); // vient de /conferences/:id
 
-  protected readonly isBooked = computed(() => {
+  protected readonly conference = computed(
+    () => this.conferenceService.conferences().find(c => c.id === Number(this.id())) ?? null
+  );
+
+  protected readonly unavailable = computed(() => {
     const c = this.conference();
-    return !!c && this.booking.isBooked(c.id);
+    return !c || c.nbParticipants >= c.maxParticipants || this.booking.isBooked(c.id);
   });
-
-  protected readonly isFull = computed(() => {
-    const c = this.conference();
-    return !!c && c.nbParticipants >= c.maxParticipants;
-  });
-
-  register(c: Conference) {
-    this.booking.book(c);
-  }
 }
