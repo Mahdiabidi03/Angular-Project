@@ -4,7 +4,6 @@ import { FormsModule } from '@angular/forms';
 import { ConferenceDetails } from '../conference-details/conference-details';
 import { Conference } from '../Models/conference.models';
 import { ConferenceService } from '../services/conference-service';
-import { BookingService } from '../services/booking-service';
 
 @Component({
   selector: 'app-home',
@@ -14,7 +13,6 @@ import { BookingService } from '../services/booking-service';
 })
 export class Home {
   private readonly conferenceService = inject(ConferenceService);
-  protected readonly booking = inject(BookingService);
 
   protected readonly searchText = this.conferenceService.searchText;
   protected readonly filteredConferences = this.conferenceService.filteredConferences;
@@ -25,16 +23,7 @@ export class Home {
     () => this.conferenceService.conferences().find(c => c.id === this.selectedId()) ?? null
   );
 
-  protected readonly selectedIsBooked = computed(() => {
-    const c = this.selectedConference();
-    return !!c && this.booking.isBooked(c.id);
-  });
-
   selectConference(c: Conference) {
     this.selectedId.set(c.id);
-  }
-
-  register(c: Conference) {
-    this.booking.book(c);
   }
 }

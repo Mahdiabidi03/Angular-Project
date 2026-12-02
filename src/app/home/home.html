@@ -23,7 +23,7 @@
           <p><strong>Lieu :</strong> {{ c.place }}</p>
           <p><strong>Places restantes :</strong> {{ c.maxParticipants - c.nbParticipants }}</p>
 
-          <button
+          <!-- <button
             class="btn"
             [ngClass]="
               c.nbParticipants >= c.maxParticipants
@@ -36,15 +36,11 @@
             (click)="register(c); $event.stopPropagation()"
           >
             S'inscrire
-          </button>
+          </button> -->
         </div>
       }
     </div>
   }
 
-  <app-conference-details
-    [conference]="selectedConference()"
-    [booked]="selectedIsBooked()"
-    (registered)="register($event)"
-  />
+    <app-conference-details [conference]="selectedConference()" />
 </div>
