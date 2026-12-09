@@ -1,0 +1,40 @@
+{
+  "conferences": [
+    {
+      "id": 1,
+      "title": "Angular Conference",
+      "description": "Conference about Angular",
+      "date": "2026-12-15",
+      "place": "Tunis",
+      "maxParticipants": 50,
+      "nbParticipants": 25
+    },
+    {
+      "id": 2,
+      "title": "Web Development",
+      "description": "Web development conference",
+      "date": "2026-12-20",
+      "place": "Sousse",
+      "maxParticipants": 30,
+      "nbParticipants": 25
+    },
+    {
+      "id": 3,
+      "title": "Data Science",
+      "description": "Data Science conference",
+      "date": "2026-12-25",
+      "place": "Ariana",
+      "maxParticipants": 40,
+      "nbParticipants": 40
+    }
+    ,{
+      "id": 4,
+      "title": "Artificial intelligence",
+      "description": "Artificial intelligence conference",
+      "date": "2026-12-20",
+      "place": "Sousse",
+      "maxParticipants": 50,
+      "nbParticipants": 40
+    }
+  ]
+}
