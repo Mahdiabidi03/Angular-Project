@@ -1,0 +1,85 @@
+.page {
+  padding: 16px 20px;
+  font-family: Georgia, 'Times New Roman', serif;
+  color: #111;
+}
+
+.page h2 {
+  margin: 0 0 14px;
+  color: #163a63;
+}
+
+.search {
+  width: 100%;
+  max-width: 520px;
+  box-sizing: border-box;
+  padding: 14px 18px;
+  font-size: 15px;
+  font-family: inherit;
+  border: 2px solid #e1e5ea;
+  border-radius: 12px;
+  outline: none;
+  margin-bottom: 14px;
+}
+.search::placeholder {
+  color: #9aa8bb;
+  font-style: italic;
+}
+.search:focus {
+  border-color: #9ec3ea;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+
+.card {
+  background: #f8fafc;
+  border: 1px solid #e1e7ee;
+  border-radius: 14px;
+  padding: 18px 20px 22px;
+}
+
+.card h3 {
+  margin: 0 0 14px;
+  font-size: 20px;
+  line-height: 1.25;
+  color: #163a63;
+  letter-spacing: 0.3px;
+}
+.card p {
+  margin: 0 0 12px;
+  font-size: 16px;
+}
+
+.btn {
+  margin-top: 6px;
+  border: none;
+  border-radius: 8px;
+  padding: 11px 20px;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 14px;
+  font-weight: bold;
+  color: white;
+  cursor: pointer;
+}
+.btn.vert   { background: #178340; }
+.btn.orange { background: #dd7a0a; }
+.btn.rouge  { background: #c8282d; }
+.btn:disabled {
+  cursor: not-allowed;
+}
+
+.empty {
+  color: #555;
+  font-style: italic;
+}
+
+@media (max-width: 700px) {
+  .cards {
+    grid-template-columns: 1fr;
+  }
+}

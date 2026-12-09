@@ -1,0 +1,48 @@
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  max-width: 480px;
+  padding: 16px 20px;
+  font-family: Georgia, 'Times New Roman', serif;
+  color: #163a63;
+}
+
+label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-weight: bold;
+}
+
+input,
+textarea {
+  padding: 10px 12px;
+  font-family: inherit;
+  font-size: 15px;
+  border: 2px solid #e1e5ea;
+  border-radius: 8px;
+}
+
+button {
+  align-self: flex-start;
+  padding: 10px 22px;
+  border: none;
+  border-radius: 8px;
+  background: #2563eb;
+  color: #fff;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.status {
+  padding: 0 20px;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-weight: bold;
+  color: #163a63;
+}

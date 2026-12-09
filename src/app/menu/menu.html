@@ -1,4 +1,8 @@
-<nav>
-  <a href="#">Accueil</a>
-  <a href="#">Conférences</a>
+<nav class="menu">
+  <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Accueil</a>
+  <a routerLink="/profil" routerLinkActive="active">Profil</a>
+  <a routerLink="/conferences" routerLinkActive="active">Conférences</a>
+  <a routerLink="/amis" routerLinkActive="active">Amis</a>
+  <a routerLink="/notifications" routerLinkActive="active">Notifications</a>
+  <a routerLink="/admin" routerLinkActive="active">Admin</a>
 </nav>

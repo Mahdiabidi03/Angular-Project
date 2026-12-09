@@ -1,14 +1,1 @@
-.vert {
-  background-color: green;
-  color: white;
-}
-
-.orange {
-  background-color: orange;
-  color: white;
-}
-
-.rouge {
-  background-color: red;
-  color: white;
-}
+﻿:host {`n  display: flex;`n  flex-direction: column;`n  min-height: 100vh;`n}`napp-footer { margin-top: auto; }

@@ -1,0 +1,26 @@
+﻿.menu {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px;
+  background: #fff;
+}
+
+.menu a {
+  padding: 6px 14px;
+  border-radius: 6px;
+  color: #163a63;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 0.9rem;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.menu a:hover {
+  background: #e8f0fb;
+}
+
+.menu a.active {
+  background: #2563eb;
+  color: #fff;
+}

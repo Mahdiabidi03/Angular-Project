@@ -1,0 +1,14 @@
+footer {
+  width: 100%;
+  padding: 10px 16px;
+  box-sizing: border-box;
+  background: #163a63;
+  color: #ffffff;
+  text-align: center;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 12px;
+}
+
+footer p {
+  margin: 0;
+}

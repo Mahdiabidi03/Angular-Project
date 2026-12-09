@@ -43,7 +43,11 @@ export class ConferenceService {
 
   addParticipant(id: number) {
     this._conferences.update(list =>
-      list.map(c => (c.id === id ? { ...c, nbParticipants: c.nbParticipants + 1 } : c))
+      list.map(c =>
+        c.id === id && c.nbParticipants < c.maxParticipants
+          ? { ...c, nbParticipants: c.nbParticipants + 1 }
+          : c
+      )
     );
   }
   addConference(data: Omit<Conference, 'id' | 'nbParticipants'>) {

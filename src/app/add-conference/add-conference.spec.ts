@@ -1,17 +1,17 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { ConferenceForm } from './conference-form';
+import { AddConference } from './add-conference';
 
-describe('ConferenceForm', () => {
-  let component: ConferenceForm;
-  let fixture: ComponentFixture<ConferenceForm>;
+describe('AddConference', () => {
+  let component: AddConference;
+  let fixture: ComponentFixture<AddConference>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [ConferenceForm],
+      imports: [AddConference],
     }).compileComponents();
 
-    fixture = TestBed.createComponent(ConferenceForm);
+    fixture = TestBed.createComponent(AddConference);
     component = fixture.componentInstance;
     await fixture.whenStable();
   });

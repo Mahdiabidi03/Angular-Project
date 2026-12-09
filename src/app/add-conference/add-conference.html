@@ -1,0 +1,25 @@
+<form [formGroup]="form" (ngSubmit)="submit()">
+  <label>Titre
+    <input type="text" formControlName="title" />
+  </label>
+
+  <label>Description
+    <textarea formControlName="description"></textarea>
+  </label>
+
+  <label>Lieu
+    <input type="text" formControlName="place" />
+  </label>
+
+  <label>Nombre maximal de participants
+    <input type="number" formControlName="maxParticipants" />
+  </label>
+
+  <label>Date
+    <input type="date" formControlName="date" />
+  </label>
+
+  <button type="submit" [disabled]="form.invalid">Ajouter</button>
+</form>
+
+<p class="status">Statut du formulaire : {{ status() }}</p>

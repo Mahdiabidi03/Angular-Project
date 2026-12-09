@@ -1,4 +1,6 @@
 <div class="page">
+  <h2>Liste des conférences à venir</h2>
+
   <input
     class="search"
     type="text"
@@ -13,9 +15,7 @@
     <div class="cards">
       @for (c of filteredConferences(); track c.id) {
         <div class="card">
-          <h3>
-            <a [routerLink]="['/conferences', c.id]">{{ c.title | uppercase }}</a>
-          </h3>
+          <h3>{{ c.title | uppercase }}</h3>
 
           <p><strong>Date :</strong> {{ c.date | date:'dd/MM/yyyy' }}</p>
           <p><strong>Lieu :</strong> {{ c.place }}</p>
@@ -26,9 +26,9 @@
             [ngClass]="
               c.nbParticipants >= c.maxParticipants
                 ? 'rouge'
-                : c.maxParticipants - c.nbParticipants < 10
-                  ? 'orange'
-                  : 'vert'
+                : c.maxParticipants - c.nbParticipants > 5
+                  ? 'vert'
+                  : 'orange'
             "
             [disabled]="c.nbParticipants >= c.maxParticipants"
             [routerLink]="['/inscription', c.id]"
