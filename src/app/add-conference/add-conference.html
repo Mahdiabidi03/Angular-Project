@@ -2,22 +2,49 @@
   <label>Titre
     <input type="text" formControlName="title" />
   </label>
+  @if (form.controls.title.invalid && (form.controls.title.touched || form.controls.title.dirty)) {
+    @if (form.controls.title.hasError('required')) {
+      <small class="error">Le titre est obligatoire.</small>
+    } @else if (form.controls.title.hasError('minlength')) {
+      <small class="error">Le titre doit contenir au moins 3 caractères.</small>
+    }
+  }
 
   <label>Description
     <textarea formControlName="description"></textarea>
   </label>
+  @if (form.controls.description.invalid && (form.controls.description.touched || form.controls.description.dirty)) {
+    @if (form.controls.description.hasError('required')) {
+      <small class="error">La description est obligatoire.</small>
+    } @else if (form.controls.description.hasError('minlength')) {
+      <small class="error">La description doit contenir au moins 10 caractères.</small>
+    }
+  }
 
   <label>Lieu
     <input type="text" formControlName="place" />
   </label>
+  @if (form.controls.place.invalid && (form.controls.place.touched || form.controls.place.dirty)) {
+    <small class="error">Le lieu est obligatoire.</small>
+  }
 
   <label>Nombre maximal de participants
     <input type="number" formControlName="maxParticipants" />
   </label>
+  @if (form.controls.maxParticipants.invalid && (form.controls.maxParticipants.touched || form.controls.maxParticipants.dirty)) {
+    @if (form.controls.maxParticipants.hasError('required')) {
+      <small class="error">Le nombre maximal de participants est obligatoire.</small>
+    } @else if (form.controls.maxParticipants.hasError('min')) {
+      <small class="error">Le nombre doit être supérieur ou égal à 1.</small>
+    }
+  }
 
   <label>Date
     <input type="date" formControlName="date" />
   </label>
+  @if (form.controls.date.invalid && (form.controls.date.touched || form.controls.date.dirty)) {
+    <small class="error">La date est obligatoire.</small>
+  }
 
   <button type="submit" [disabled]="form.invalid">Ajouter</button>
 </form>

@@ -46,3 +46,8 @@ button:disabled {
   font-weight: bold;
   color: #163a63;
 }
+.error {
+  color: #c8282d;
+  font-size: 0.85rem;
+  margin-top: -8px;
+}
